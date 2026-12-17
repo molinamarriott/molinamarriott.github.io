@@ -2,12 +2,95 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  * {
-    @apply border-border;
-  }
+:root,
+:root.dark {
+  color-scheme: dark;
+  --background: 220 48.8% 8.4%; /* #0B1220 */
+  --foreground: 210 44.4% 96.5%; /* #F2F6FA */
+  --card: 216.7 47.4% 14.9%; /* #142238 */
+  --card-foreground: 210 44.4% 96.5%;
+  --popover: 216.7 47.4% 14.9%;
+  --popover-foreground: 210 44.4% 96.5%;
+  --primary: 170.6 76.9% 64.3%; /* #5EEAD4 */
+  --primary-foreground: 220 48.8% 8.4%;
+  --secondary: 212.7 31.4% 27.5%;
+  --secondary-foreground: 210 44.4% 96.5%;
+  --muted: 216.7 47.4% 14.9%;
+  --muted-foreground: 212.7 30.3% 78.6%; /* #B8C7D9 */
+  --accent: 212.7 31.4% 27.5%;
+  --accent-foreground: 210 44.4% 96.5%;
+  --border: 212.7 31.4% 27.5%; /* #30445C */
+  --input: 212.7 31.4% 27.5%;
+  --ring: 170.6 76.9% 64.3%;
+  --radius: 0.75rem;
+  --panel: #142238;
+  --canvas: #0b1220;
+  --gridline: rgba(184, 199, 217, 0.07);
+}
 
+:root.light {
+  color-scheme: light;
+  --background: 205.7 41.2% 96.7%; /* #F3F7FA */
+  --foreground: 216.7 47.4% 14.9%; /* #142238 */
+  --card: 0 0% 100%;
+  --card-foreground: 216.7 47.4% 14.9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 216.7 47.4% 14.9%;
+  --primary: 172.8 80.7% 22.4%; /* #0B675C */
+  --primary-foreground: 0 0% 100%;
+  --secondary: 188 33.3% 91.2%;
+  --secondary-foreground: 216.7 47.4% 14.9%;
+  --muted: 200 33.3% 92.9%;
+  --muted-foreground: 207.1 22.1% 37.3%; /* #4A6174 */
+  --accent: 188 33.3% 91.2%;
+  --accent-foreground: 216.7 47.4% 14.9%;
+  --border: 205.3 22.9% 83.7%;
+  --input: 205.3 22.9% 83.7%;
+  --ring: 172.8 80.7% 22.4%;
+  --panel: #ffffff;
+  --canvas: #f3f7fa;
+  --gridline: rgba(20, 34, 56, 0.06);
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-padding-top: 5.5rem; }
   body {
-    @apply font-sans antialiased bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  }
+  ::selection { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+}
+
+@layer components {
+  .site-container { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12; }
+  .section-kicker {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-primary;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  .section-heading { @apply mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl; }
+  .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+  .dashboard-panel {
+    @apply rounded-2xl border border-border bg-card;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.07);
+  }
+  .dashboard-grid {
+    background-image: linear-gradient(to right, var(--gridline) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--gridline) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .dashboard-link { @apply inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:underline; }
+}
+
+:where(a, button, iframe, [tabindex]):focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

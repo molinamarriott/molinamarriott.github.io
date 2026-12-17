@@ -1,15 +1,14 @@
-import { Link } from "wouter";
-import { Button } from "@/components/ui/button";
-import { Menu, Sun, Moon } from "lucide-react";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useState } from "react";
+import { Menu, Moon, Sun, ArrowUpRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useDarkMode } from "@/contexts/DarkModeContext";
 
-const navItems = [
-  { name: "Home", href: "#home" },
-  { name: "Projects", href: "#projects" },
-  { name: "Resume", href: "#resume" },
-  { name: "Contacto", href: "#contact" }
+const links = [
+  { label: "Inicio", href: "#home" },
+  { label: "Proyectos", href: "#projects" },
+  { label: "Currículum", href: "#resume" },
+  { label: "Contacto", href: "#contact" },
 ];
 
 export function Navbar() {
@@ -17,61 +16,46 @@ export function Navbar() {
   const { isDarkMode, toggleDarkMode } = useDarkMode();
 
   return (
-    <nav className="fixed top-0 w-full bg-background/80 backdrop-blur-sm z-50 border-b">
-      <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-        <Link href="/">
-          <span className="text-xl font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
-            Alejandro Molina
-          </span>
-        </Link>
+    <nav aria-label="Navegación principal" className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95 backdrop-blur-xl">
+      <div className="site-container flex h-[72px] items-center justify-between gap-4">
+        <a href="#home" className="flex shrink-0 items-center gap-3 font-extrabold tracking-tight" aria-label="Alejandro Molina, ir al inicio">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-sm text-primary-foreground">AM</span>
+          <span className="hidden text-sm sm:inline">ALEJANDRO MOLINA<span className="text-primary">.</span></span>
+        </a>
 
-        {/* Desktop Menu */}
-        <div className="hidden md:flex items-center gap-6">
-          {navItems.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="text-foreground/70 hover:text-foreground transition-colors"
-            >
-              {item.name}
+        <div className="hidden items-center gap-7 lg:flex">
+          {links.slice(0, 3).map(({ label, href }) => (
+            <a key={href} href={href} className="mono text-xs uppercase tracking-wider text-muted-foreground transition-colors hover:text-foreground">
+              {label}
             </a>
           ))}
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => toggleDarkMode()}
-            className="ml-2"
-          >
-            {isDarkMode ? (
-              <Sun className="h-5 w-5" />
-            ) : (
-              <Moon className="h-5 w-5" />
-            )}
-          </Button>
         </div>
 
-        {/* Mobile Menu */}
-        <Sheet open={isOpen} onOpenChange={setIsOpen}>
-          <SheetTrigger asChild className="md:hidden">
-            <Button variant="ghost" size="icon">
-              <Menu className="h-5 w-5" />
-            </Button>
-          </SheetTrigger>
-          <SheetContent>
-            <div className="flex flex-col gap-4 mt-8">
-              {navItems.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className="text-foreground/70 hover:text-foreground transition-colors text-lg"
-                  onClick={() => setIsOpen(false)}
-                >
-                  {item.name}
-                </a>
-              ))}
-            </div>
-          </SheetContent>
-        </Sheet>
+        <div className="flex items-center gap-2 sm:gap-3">
+          <Button variant="ghost" size="icon" onClick={toggleDarkMode} aria-label={isDarkMode ? "Activar modo claro" : "Activar modo oscuro"}>
+            {isDarkMode ? <Sun className="h-5 w-5" aria-hidden="true" /> : <Moon className="h-5 w-5" aria-hidden="true" />}
+          </Button>
+          <Button asChild size="sm" className="hidden rounded-lg font-bold sm:inline-flex">
+            <a href="#contact">Contacto <ArrowUpRight aria-hidden="true" /></a>
+          </Button>
+          <Sheet open={isOpen} onOpenChange={setIsOpen}>
+            <SheetTrigger asChild>
+              <Button variant="outline" size="icon" className="lg:hidden" aria-label="Abrir menú">
+                <Menu aria-hidden="true" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent aria-describedby={undefined} className="border-border bg-background">
+              <SheetTitle className="mono text-sm uppercase tracking-widest text-primary">Navegación</SheetTitle>
+              <div className="mt-10 flex flex-col divide-y divide-border">
+                {links.map(({ label, href }, index) => (
+                  <a key={href} href={href} onClick={() => setIsOpen(false)} className="flex items-center gap-4 py-5 text-xl font-bold transition-colors hover:text-primary">
+                    <span className="mono text-xs text-primary">0{index + 1}</span>{label}
+                  </a>
+                ))}
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
       </div>
     </nav>
   );

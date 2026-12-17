@@ -1,122 +1,67 @@
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
-import { Card, CardContent } from "@/components/ui/card";
-import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+
+const staticProjects = [
+  { title: "Sankey Chart del PyG del Banco Pichincha", alt: "Sankey Chart - Banco Pichincha", image: "data-visualization1.png" },
+  { title: "Sankey Chart del PyG del Produbanco", alt: "Sankey Chart - Produbanco", image: "data-visualization2.png" },
+  { title: "Evolución de la deuda en países sudamericanos", alt: "Evolución de deuda en países sudamericanos", image: "data-visualization3.png" },
+  { title: "Relación tasas de la FED y depósitos a plazo", alt: "Relación tasas FED y depósitos", image: "data-visualization4.png" },
+];
+
+const interactiveProjects = [
+  { title: "Mapa Interactivo - Principales Exportaciones", id: "15385663", type: "flourish-map", height: "lg:h-[720px]" },
+  { title: "Principales Bancos", id: "12428919", type: "", height: "" },
+  { title: "Depósitos Provincias", id: "12694253", type: "", height: "lg:h-[720px]" },
+];
 
 export function ProjectsGallery() {
   return (
-    <section id="projects" className="py-20 bg-background relative z-10">
-      <div className="container px-4 max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-        >
-          <h2 className="text-3xl font-bold mb-12 text-center">Portfolio de Visualizaciones</h2>
-
-          <div className="grid gap-8">
-            {/* Sankey Charts */}
-            <div className="space-y-4">
-              <h3 className="text-2xl font-semibold">Visualizaciones Estáticas</h3>
-              <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white rounded-lg overflow-hidden shadow-lg">
-                  <img 
-                    src="https://molinamarriott.github.io/images/data-visualization1.png"
-                    alt="Sankey Chart - Banco Pichincha"
-                    className="w-full aspect-video object-contain"
-                  />
-                  <div className="p-4">
-                    <h4 className="text-lg font-semibold">Sankey Chart del PyG del Banco Pichincha</h4>
-                  </div>
-                </div>
-                <div className="bg-white rounded-lg overflow-hidden shadow-lg">
-                  <img 
-                    src="https://molinamarriott.github.io/images/data-visualization2.png"
-                    alt="Sankey Chart - Produbanco"
-                    className="w-full aspect-video object-contain"
-                  />
-                  <div className="p-4">
-                    <h4 className="text-lg font-semibold">Sankey Chart del PyG del Produbanco</h4>
-                  </div>
-                </div>
-                <div className="bg-white rounded-lg overflow-hidden shadow-lg">
-                  <img 
-                    src="https://molinamarriott.github.io/images/data-visualization3.png"
-                    alt="Evolución de deuda en países sudamericanos"
-                    className="w-full aspect-video object-contain"
-                  />
-                  <div className="p-4">
-                    <h4 className="text-lg font-semibold">Evolución de la deuda en países sudamericanos</h4>
-                  </div>
-                </div>
-                <div className="bg-white rounded-lg overflow-hidden shadow-lg">
-                  <img 
-                    src="https://molinamarriott.github.io/images/data-visualization4.png"
-                    alt="Relación tasas FED y depósitos"
-                    className="w-full aspect-video object-contain"
-                  />
-                  <div className="p-4">
-                    <h4 className="text-lg font-semibold">Relación tasas de la FED y depósitos a plazo</h4>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Flourish Visualizations */}
-            <div className="space-y-4">
-              <h3 className="text-2xl font-semibold">Visualizaciones Interactivas</h3>
-              <div className="grid gap-6">
-                <div className="bg-white rounded-lg overflow-hidden shadow-lg">
-                  <div className="p-4">
-                    <h4 className="text-lg font-semibold mb-4">Mapa Interactivo - Principales Exportaciones</h4>
-                    <div className="flourish-embed flourish-map" data-src="visualisation/15385663">
-                      <iframe 
-                        src="https://flo.uri.sh/visualisation/15385663/embed" 
-                        title="Interactive or visual content" 
-                        className="w-full"
-                        frameBorder="0" 
-                        scrolling="no" 
-                        style={{width: '100%', height: '720px'}}
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                <div className="bg-white rounded-lg overflow-hidden shadow-lg">
-                  <div className="p-4">
-                    <h4 className="text-lg font-semibold mb-4">Principales Bancos</h4>
-                    <div className="flourish-embed" data-src="visualisation/12428919">
-                      <iframe 
-                        src="https://flo.uri.sh/visualisation/12428919/embed" 
-                        title="Interactive or visual content" 
-                        className="w-full"
-                        frameBorder="0" 
-                        scrolling="no" 
-                        style={{width: '100%', height: '600px'}}
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                <div className="bg-white rounded-lg overflow-hidden shadow-lg">
-                  <div className="p-4">
-                    <h4 className="text-lg font-semibold mb-4">Depósitos Provincias</h4>
-                    <div className="flourish-embed" data-src="visualisation/12694253">
-                      <iframe 
-                        src="https://flo.uri.sh/visualisation/12694253/embed" 
-                        title="Interactive or visual content" 
-                        className="w-full"
-                        frameBorder="0" 
-                        scrolling="no" 
-                        style={{width: '100%', height: '720px'}}
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+    <section id="projects" className="border-b border-border py-20 sm:py-28 lg:py-32">
+      <div className="site-container">
+        <div className="mb-12 flex flex-col justify-between gap-6 border-b border-border pb-10 lg:flex-row lg:items-end">
+          <div>
+            <p className="section-kicker">02 / Portafolio</p>
+            <h2 className="section-heading">Portfolio de Visualizaciones<span className="text-primary">.</span></h2>
           </div>
-        </motion.div>
+          <p className="mono max-w-sm text-xs leading-6 text-muted-foreground">Visualizaciones estáticas e interactivas. Selecciona cada gráfico para verlo en tamaño completo.</p>
+        </div>
+
+        <div className="mb-7 flex items-center gap-4"><span className="mono text-xs text-primary">01—04</span><h3 className="text-lg font-bold">Visualizaciones Estáticas</h3><span className="h-px flex-1 bg-border" /></div>
+        <div className="grid gap-5 md:grid-cols-2 lg:gap-6">
+          {staticProjects.map(({ title, alt, image }, index) => {
+            const url = `https://molinamarriott.github.io/images/${image}`;
+            return (
+              <article key={image} className={`dashboard-panel group overflow-hidden ${index === 0 ? "md:col-span-2" : ""}`}>
+                <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`Ver tamaño completo: ${title}`} className="block overflow-hidden bg-white p-3 sm:p-6">
+                  <img src={url} alt={alt} loading="lazy" decoding="async" className={`mx-auto w-full object-contain transition-transform duration-500 group-hover:scale-[1.02] ${index === 0 ? "max-h-[570px]" : "h-56 sm:h-72 lg:h-80"}`} />
+                </a>
+                <div className="flex items-start justify-between gap-4 p-5 sm:p-6">
+                  <div className="min-w-0"><span className="mono text-xs text-primary">FIG. 0{index + 1}</span><h4 className="mt-2 text-base font-bold leading-snug sm:text-lg">{title}</h4></div>
+                  <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`Ver tamaño completo: ${title}`} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border text-primary transition-colors hover:bg-accent"><ArrowUpRight aria-hidden="true" /></a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        <div className="mb-7 mt-20 flex items-center gap-4"><span className="mono text-xs text-primary">05—07</span><h3 className="text-lg font-bold">Visualizaciones Interactivas</h3><span className="h-px flex-1 bg-border" /></div>
+        <div className="grid gap-6">
+          {interactiveProjects.map(({ title, id, type, height }, index) => {
+            const url = `https://flo.uri.sh/visualisation/${id}/embed`;
+            return (
+              <article key={id} className="dashboard-panel overflow-hidden">
+                <div className="flex flex-col gap-3 border-b border-border p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+                  <div className="flex items-center gap-4"><span className="mono text-xs text-primary">FIG. 0{index + 5}</span><h4 className="text-base font-bold sm:text-lg">{title}</h4></div>
+                  <a href={url} target="_blank" rel="noopener noreferrer" className="dashboard-link shrink-0" aria-label={`Abrir visualización: ${title}`}>Abrir visualización <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>
+                </div>
+                <div className="bg-white p-2 sm:p-5">
+                  <div className={`flourish-embed ${type}`} data-src={`visualisation/${id}`}>
+                    <iframe src={url} title={title} loading="lazy" className={`block h-[clamp(420px,120vw,540px)] w-full border-0 sm:h-[600px] ${height}`} />
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

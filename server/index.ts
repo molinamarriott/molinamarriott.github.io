@@ -57,7 +57,7 @@ app.use((req, res, next) => {
   }
 
   // Serve the app on the specified port or default to 5000
-  const port = process.env.PORT || 5000;
+  const port = Number(process.env.PORT) || 5000;
   const host = process.env.HOST || 'localhost';
   
   server.listen(port, host, () => {
